@@ -15,14 +15,14 @@ input{flex:1;font:inherit;padding:10px}
 button{font:inherit;padding:0 16px}
 </style>
 <div id="log"></div>
-<form id="f"><input id="q" placeholder="Kuch bhi poocho" autocomplete="off" maxlength="4000"><button id="b">Bhejo</button></form>
+<form id="f"><input id="q" placeholder="ask anything" autocomplete="off" maxlength="4000"><button id="b">Send</button></form>
 <script>
 let history=[];
 function add(t,me){const p=document.createElement("p");p.textContent=t;if(me)p.className="me";log.append(p);log.scrollTop=log.scrollHeight;return p}
 f.onsubmit=async e=>{
   e.preventDefault();
   const text=q.value.trim();if(!text||b.disabled)return;
-  q.value="";add(text,true);const out=add("Soch raha hoon...");b.disabled=true;
+  q.value="";add(text,true);const out=add("thinking...");b.disabled=true;
   const messages=[...history.slice(-18),{role:"user",text}];
   try{
     const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages})});
